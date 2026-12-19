@@ -258,9 +258,8 @@ if (!isCmsWorkPage) {
   // Fallback หน้าทั่วไป: บังคับปิด Preloader ถ้าโหลดนานเกิน 4 วินาที
   setTimeout(hidePreloader, 4000);
 } else {
-  // หน้า editor.html / graphic.html: รอให้ cms-loader.js โหลดสคริปต์และวิดีโอ/รูปภาพเสร็จก่อนแล้วค่อยสั่ง hidePreloader()
-  // มี Fallback สูงสุด 15 วินาที เผื่อกรณี Google Drive ตอบสนองช้ามาก
-  setTimeout(hidePreloader, 15000);
+  // หน้า editor.html / graphic.html: รอให้ cms-loader.js โหลดข้อมูลและส่วน Highlight เสร็จ (ไม่รอ iframe ในกล่องที่พับอยู่)
+  setTimeout(hidePreloader, 4000);
 }
 
 
