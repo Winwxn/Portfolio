@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +7,305 @@
   <title>Contact - Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Bootstrap -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  >
-
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-</head>
 
+  <style>
+    /* ===============================
+       CONTACT — MODERN BENTO GLASS
+    =============================== */
+    :root {
+      --rd-surface: rgba(255, 255, 255, 0.58);
+      --rd-surface-strong: rgba(255, 255, 255, 0.82);
+      --rd-border: rgba(255, 255, 255, 0.78);
+      --rd-text: #0f172a;
+      --rd-muted: #475569;
+      --rd-shadow: 0 20px 50px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    body {
+      color: var(--rd-text);
+      overflow-x: hidden;
+    }
+
+    body.dark-mode {
+      --rd-surface: rgba(24, 24, 28, 0.7);
+      --rd-surface-strong: rgba(32, 32, 38, 0.88);
+      --rd-border: rgba(255, 255, 255, 0.11);
+      --rd-text: #f8fafc;
+      --rd-muted: #94a3b8;
+      --rd-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* HERO */
+    .rd-hero {
+      padding: 150px 20px 44px;
+      text-align: center;
+    }
+    .rd-hero-title {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin-bottom: 14px;
+      color: var(--rd-text);
+    }
+    .rd-gradient-text {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 52%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .rd-hero-subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      color: var(--rd-muted);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* CONTACT BENTO GRID */
+    .rd-section {
+      padding: 20px 0 56px;
+    }
+    .rd-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .rd-bento-card {
+      background: var(--rd-surface);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--rd-border);
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: var(--rd-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rd-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6366f1;
+      margin-bottom: 10px;
+    }
+    .rd-info-heading {
+      font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--rd-text);
+    }
+    .rd-info-desc {
+      font-size: 0.98rem;
+      color: var(--rd-muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .rd-channel-group {
+      margin-bottom: 24px;
+    }
+    .rd-channel-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rd-muted);
+      margin-bottom: 12px;
+    }
+    .rd-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .rd-contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 16px;
+      background: #111827;
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .rd-contact-pill:hover {
+      transform: translateY(-2px);
+      background: #1f2937;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+    }
+    body.dark-mode .rd-contact-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    body.dark-mode .rd-contact-pill:hover {
+      background: #fff;
+      color: #111;
+    }
+    .rd-or-sep {
+      font-style: italic;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--rd-muted);
+      padding: 0 2px;
+    }
+
+    /* FORM */
+    .rd-form-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      color: var(--rd-text);
+    }
+    .rd-field {
+      margin-bottom: 16px;
+    }
+    .rd-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rd-muted);
+      margin-bottom: 6px;
+    }
+    .rd-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      background: rgba(255, 255, 255, 0.72);
+      color: #0f172a;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .rd-input:focus {
+      border-color: #6366f1;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.14);
+    }
+    body.dark-mode .rd-input {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+    body.dark-mode .rd-input::placeholder {
+      color: #94a3b8;
+    }
+    body.dark-mode .rd-input:focus {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: #818cf8;
+      box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.2);
+    }
+
+    .rd-submit-btn {
+      width: 100%;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: none;
+      background: #111827;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.2);
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .rd-submit-btn:hover {
+      transform: translateY(-2px);
+      background: #1f2937;
+      box-shadow: 0 14px 30px rgba(17, 24, 39, 0.28);
+    }
+    .rd-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+    body.dark-mode .rd-submit-btn {
+      background: #fff;
+      color: #111;
+    }
+
+    .rd-success-box {
+      display: none;
+      padding: 28px 24px;
+      background: rgba(34, 197, 94, 0.1);
+      border-radius: 20px;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      text-align: center;
+    }
+    .rd-success-box h5 {
+      color: #15803d;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    body.dark-mode .rd-success-box h5 {
+      color: #86efac;
+    }
+    .rd-success-box p {
+      color: var(--rd-muted);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+    .rd-reset-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid #16a34a;
+      background: transparent;
+      color: #15803d;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .rd-reset-btn:hover {
+      background: #16a34a;
+      color: #fff;
+    }
+    body.dark-mode .rd-reset-btn {
+      color: #86efac;
+      border-color: #86efac;
+    }
+    body.dark-mode .rd-reset-btn:hover {
+      background: #86efac;
+      color: #052e16;
+    }
+
+    .rd-footer {
+      padding: 24px 0 42px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--rd-muted);
+    }
+
+    @media (max-width: 991px) {
+      .rd-contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .rd-hero {
+        padding: 130px 16px 32px;
+      }
+      .rd-bento-card {
+        padding: 26px 22px;
+      }
+    }
+  </style>
+</head>
 <body>
 
   <!-- ===============================
@@ -33,16 +321,8 @@
   <!-- ===============================
        NAVBAR
   =============================== -->
-
-  <nav
-    class="navbar navbar-expand-lg glass-navbar"
-    id="mainNavbar"
-  >
-
+  <nav class="navbar navbar-expand-lg glass-navbar" id="mainNavbar">
     <div class="container-fluid">
-
-      <!-- Mobile Toggle -->
-
       <button
         class="navbar-toggler border-0 shadow-none ms-auto"
         type="button"
@@ -55,238 +335,182 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-
-      <!-- Navigation -->
-
-      <div
-        class="collapse navbar-collapse justify-content-center"
-        id="portfolioNavbar"
-      >
-
+      <div class="collapse navbar-collapse justify-content-center" id="portfolioNavbar">
         <ul class="navbar-nav align-items-lg-center">
-
-
-          <!-- HOME -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="index.html"
-            >
-              Home
-            </a>
+            <a class="nav-link" href="index.html">Home</a>
           </li>
-
-
-          <!-- WORK -->
-
           <li class="nav-item dropdown magnetic-item">
-
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Work
             </a>
-
             <ul class="dropdown-menu glass-dropdown">
-
-              <li>
-                <a
-                  class="dropdown-item"
-                  href="work/graphic.html"
-                >
-                  Graphic
-                </a>
-              </li>
-
-              <li>
-                <a
-                  class="dropdown-item"
-                  href="work/editor.html"
-                >
-                  Video Editor
-                </a>
-              </li>
-
+              <li><a class="dropdown-item" href="work/graphic.html">Graphic</a></li>
+              <li><a class="dropdown-item" href="work/editor.html">Video Editor</a></li>
             </ul>
-
           </li>
-
-
-          <!-- PRICING -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="pricing.html"
-            >
-              Pricing
-            </a>
+            <a class="nav-link" href="pricing.html">Pricing</a>
           </li>
-
-
-          <!-- CONTACT -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="contact.html"
-            >
-              Contact
-            </a>
+            <a class="nav-link" href="contact.html">Contact</a>
           </li>
-
-
-                    <!-- ABOUT -->
           <li class="nav-item magnetic-item">
             <a class="nav-link" href="about.html">About</a>
           </li>
-
-          <!-- SEARCH BAR -->
           <li class="nav-item ms-lg-3 d-flex align-items-center">
             <div class="search-container position-relative">
               <input type="text" class="glass-search" placeholder="Search..." autocomplete="off">
               <div class="glass-search-results"></div>
             </div>
           </li>
-          <!-- THEME TOGGLE -->
           <li class="nav-item ms-lg-2 d-flex align-items-center">
             <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">🌙</button>
           </li>
         </ul>
-
       </div>
-
     </div>
-
   </nav>
 
-
-    <!-- ===============================
+  <!-- ===============================
        CONTACT HERO
   =============================== -->
-
-  <section class="hero reveal" id="contact-hero">
-    <h1>CONTACT</h1>
+  <section class="rd-hero" id="contact-hero">
+    <div class="container">
+      <h1 class="rd-hero-title reveal active">
+        GET IN <span class="rd-gradient-text">TOUCH.</span>
+      </h1>
+      <p class="rd-hero-subtitle reveal active">
+        ส่งบรีฟ สอบถามคิวงาน หรือปรึกษาเรื่องงานตัดต่อและกราฟิกได้ตลอดครับ
+      </p>
+    </div>
   </section>
 
-  <section class="skills-section">
+  <!-- ===============================
+       CONTACT BENTO
+  =============================== -->
+  <section class="rd-section">
     <div class="container">
-      <div class="section-label reveal">GET IN TOUCH</div>
-      <div class="tools-wrapper">
-        <div class="tool-group reveal" style="border:none; padding-top:0;">
-          <h3 style="font-size: 36px; font-weight: bold; letter-spacing: -1px; margin-bottom: 20px; color: #111;">Let's create something amazing together.</h3>
-          <p style="font-size: 18px; color: #555; margin-bottom: 30px;">Feel free to reach out for collaborations, project inquiries, or just to say hi!</p>
-          <div style="margin-bottom: 30px;">
-            <h5 style="font-size: 1.2rem; font-weight: bold; color: #111; margin-bottom: 15px;">Email</h5>
-            <div class="tool-list" style="display: flex; align-items: center; flex-wrap: wrap; gap: 12px;">
-              <div class="tool-item" style="margin: 0;"><span>paphawin.a.work@gmail.com</span></div>
-              <span style="color: #888; font-style: italic; font-weight: 500;">or</span>
-              <div class="tool-item" style="margin: 0;"><span>sims4youth@gmail.com</span></div>
+      <div class="rd-contact-grid">
+        <!-- Left Info Card -->
+        <div class="rd-bento-card reveal active">
+          <div class="rd-eyebrow">DIRECT CHANNELS</div>
+          <h2 class="rd-info-heading">Let's create something amazing together.</h2>
+          <p class="rd-info-desc">
+            Feel free to reach out for collaborations, project inquiries, or just to say hi!
+          </p>
+
+          <div class="rd-channel-group">
+            <div class="rd-channel-label">Email</div>
+            <div class="rd-contact-row">
+              <a href="mailto:paphawin.a.work@gmail.com" class="rd-contact-pill">paphawin.a.work@gmail.com</a>
+              <span class="rd-or-sep">or</span>
+              <a href="mailto:sims4youth@gmail.com" class="rd-contact-pill">sims4youth@gmail.com</a>
             </div>
           </div>
-          <div>
-            <h5 style="font-size: 1.2rem; font-weight: bold; color: #111; margin-bottom: 15px;">Phone</h5>
-            <div class="tool-list">
-              <div class="tool-item" style="margin: 0;"><span>0623637004</span></div>
+
+          <div class="rd-channel-group">
+            <div class="rd-channel-label">Phone</div>
+            <div class="rd-contact-row">
+              <a href="tel:0623637004" class="rd-contact-pill">0623637004</a>
+            </div>
+          </div>
+
+          <div class="rd-channel-group mb-0">
+            <div class="rd-channel-label">LINE</div>
+            <div class="rd-contact-row">
+              <a href="https://line.me/ti/p/~onemoretime12" target="_blank" rel="noopener noreferrer" class="rd-contact-pill">
+                <img src="images/line.svg" alt="LINE" width="20" height="20" style="display:block;">
+                <span>onemoretime12</span>
+              </a>
             </div>
           </div>
         </div>
-        <div class="tool-group reveal" style="border:none; padding-top:0;">
-          <div class="skill-card reveal" style="min-height: auto; padding: 30px;">
-            <h4 style="margin-bottom: 20px; font-weight: bold; color: #111;">หากสนใจ ส่งข้อความให้ติดต่อกลับได้ทันทีครับ</h4>
-            
-            <!-- Success Message Container -->
-            <div id="success-message" style="display: none; padding: 25px; background: rgba(76, 175, 80, 0.1); border-radius: 12px; border: 1px solid #4CAF50; text-align: center; animation: fadeIn 0.5s;">
-              <h5 style="color: #2e7d32; font-weight: bold; margin-bottom: 15px;">ได้รับอีเมลเรียบร้อยแล้วครับ ✅</h5>
-              <p style="color: #333; margin-bottom: 20px; line-height: 1.6;">หากได้รับอีเมลแล้วระบบจะรีบทำการติดต่อท่านกลับภายใน 24 ชั่วโมง<br>หากไม่มีการติดต่อกลับ สามารถแอดไลน์เข้ามาปรึกษาได้ครับ</p>
-              <button type="button" id="reset-btn" style="padding: 10px 20px; border-radius: 8px; border: 1px solid #4CAF50; background: #fff; color: #4CAF50; font-weight: bold; cursor: pointer; transition: 0.2s;" onmouseover="this.style.background='#4CAF50'; this.style.color='#fff';" onmouseout="this.style.background='#fff'; this.style.color='#4CAF50';">ย้อนกลับ (ส่งข้อความใหม่)</button>
-            </div>
 
-            <!-- Contact Form -->
-            <form id="contact-form" action="https://formspree.io/f/mbgdyrkr" method="POST">
-              <div style="margin-bottom: 15px;">
-                <input type="text" name="name" placeholder="Your Name" required style="width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); background: rgba(255,255,255,0.5);">
-              </div>
-              <div style="margin-bottom: 15px;">
-                <input type="email" name="email" placeholder="Your Email" required style="width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); background: rgba(255,255,255,0.5);">
-              </div>
-              <div style="margin-bottom: 15px;">
-                <textarea name="message" placeholder="Message" rows="4" required style="width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); background: rgba(255,255,255,0.5);"></textarea>
-              </div>
+        <!-- Right Form Card -->
+        <div class="rd-bento-card reveal active">
+          <div class="rd-eyebrow">MESSAGE FORM</div>
+          <h3 class="rd-form-title">Send a Message</h3>
 
-              <!-- Honeypot Anti-Spam (Invisible to users) -->
-              <input type="text" name="_gotcha" style="display:none" />
-
-              <button type="submit" id="submit-btn" style="padding: 12px 25px; border-radius: 12px; border: none; background: #111; color: #fff; font-weight: bold; cursor: pointer; transition: transform 0.2s; width: 100%;" onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">Send</button>
-            </form>
+          <!-- Success Message -->
+          <div id="success-message" class="rd-success-box">
+            <h5>ได้รับอีเมลเรียบร้อยแล้วครับ ✅</h5>
+            <p>หากได้รับอีเมลแล้วระบบจะรีบทำการติดต่อท่านกลับภายใน 24 ชั่วโมง<br>หากไม่มีการติดต่อกลับ สามารถแอดไลน์เข้ามาปรึกษาได้ครับ</p>
+            <button type="button" id="reset-btn" class="rd-reset-btn">ย้อนกลับ (ส่งข้อความใหม่)</button>
           </div>
 
-          <!-- JavaScript for Form AJAX -->
-          <script>
-            document.addEventListener('DOMContentLoaded', function() {
-              const form = document.getElementById('contact-form');
-              const successMsg = document.getElementById('success-message');
-              const submitBtn = document.getElementById('submit-btn');
-              const resetBtn = document.getElementById('reset-btn');
-      
-              form.addEventListener('submit', function(e) {
-                e.preventDefault(); // ป้องกันการเปลี่ยนหน้าเว็บ
-      
-                submitBtn.textContent = 'กำลังส่งข้อมูล...';
-                submitBtn.disabled = true;
-      
-                const formData = new FormData(form);
-      
-                // ยิงข้อมูลไปที่ Formspree แบบเบื้องหลัง (AJAX)
-                fetch(form.action, {
-                  method: form.method,
-                  body: formData,
-                  headers: {
-                    'Accept': 'application/json'
-                  }
-                }).then(response => {
-                  if (response.ok) {
-                    form.reset(); // ล้างข้อมูลเก่า
-                    form.style.display = 'none';
-                    successMsg.style.display = 'block';
-                  } else {
-                    alert('เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่อีกครั้งครับ');
-                  }
-                  submitBtn.textContent = 'Send';
-                  submitBtn.disabled = false;
-                }).catch(error => {
-                  alert('เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่อีกครั้งครับ');
-                  submitBtn.textContent = 'Send';
-                  submitBtn.disabled = false;
-                });
-              });
+          <!-- Contact Form (Formspree AJAX + Honeypot) -->
+          <form id="contact-form" action="https://formspree.io/f/mbgdyrkr" method="POST">
+            <div class="rd-field">
+              <label for="contact-name">Your Name</label>
+              <input id="contact-name" type="text" name="name" class="rd-input" placeholder="ชื่อของคุณ หรือชื่อแบรนด์" required>
+            </div>
+            <div class="rd-field">
+              <label for="contact-email">Your Email</label>
+              <input id="contact-email" type="email" name="email" class="rd-input" placeholder="you@example.com" required>
+            </div>
+            <div class="rd-field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" class="rd-input" placeholder="รายละเอียดงาน จำนวนชิ้นงาน หรือคำถามที่อยากสอบถาม..." rows="4" required></textarea>
+            </div>
 
-              // ปุ่มย้อนกลับ
-              resetBtn.addEventListener('click', function() {
-                successMsg.style.display = 'none';
-                form.style.display = 'block';
-              });
-            });
-          </script>
+            <!-- Honeypot Anti-Spam -->
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+            <button type="submit" id="submit-btn" class="rd-submit-btn">Send Message &rarr;</button>
+          </form>
         </div>
       </div>
     </div>
   </section>
 
+  <footer class="rd-footer">
+    <div class="container">
+      &copy; 2026 Win Portfolio &bull; Video Editing &amp; Graphic Design
+    </div>
+  </footer>
+
   <!-- Bootstrap JS -->
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-  </script>
-
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('contact-form');
+      const successMsg = document.getElementById('success-message');
+      const submitBtn = document.getElementById('submit-btn');
+      const resetBtn = document.getElementById('reset-btn');
 
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.textContent = 'กำลังส่งข้อมูล...';
+        submitBtn.disabled = true;
+
+        fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        }).then(response => {
+          if (response.ok) {
+            form.reset();
+            form.style.display = 'none';
+            successMsg.style.display = 'block';
+          } else {
+            alert('เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่อีกครั้งครับ');
+          }
+          submitBtn.textContent = 'Send Message →';
+          submitBtn.disabled = false;
+        }).catch(() => {
+          alert('เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่อีกครั้งครับ');
+          submitBtn.textContent = 'Send Message →';
+          submitBtn.disabled = false;
+        });
+      });
+
+      resetBtn.addEventListener('click', function() {
+        successMsg.style.display = 'none';
+        form.style.display = 'block';
+      });
+    });
+  </script>
 </body>
 </html>
-
