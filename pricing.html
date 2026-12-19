@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,17 +7,364 @@
   <title>Pricing - Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Bootstrap -->
-  <link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    rel="stylesheet"
-  >
-
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-</head>
 
+  <style>
+    /* ===============================
+       PRICING — MODERN BENTO GLASS
+    =============================== */
+    :root {
+      --rd-surface: rgba(255, 255, 255, 0.58);
+      --rd-surface-strong: rgba(255, 255, 255, 0.8);
+      --rd-border: rgba(255, 255, 255, 0.78);
+      --rd-text: #0f172a;
+      --rd-muted: #475569;
+      --rd-shadow: 0 20px 50px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      color: var(--rd-text);
+      overflow-x: hidden;
+    }
+
+    body.dark-mode {
+      --rd-surface: rgba(24, 24, 28, 0.7);
+      --rd-surface-strong: rgba(32, 32, 38, 0.88);
+      --rd-border: rgba(255, 255, 255, 0.11);
+      --rd-text: #f8fafc;
+      --rd-muted: #94a3b8;
+      --rd-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* HERO */
+    .rd-hero {
+      padding: 150px 20px 44px;
+      text-align: center;
+    }
+    .rd-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6366f1;
+      margin-bottom: 8px;
+    }
+    .rd-hero-title {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin-bottom: 14px;
+      color: var(--rd-text);
+    }
+    .rd-gradient-text {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 52%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .rd-hero-subtitle {
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      color: var(--rd-muted);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+
+    /* SECTION */
+    .rd-section {
+      padding: 28px 0 48px;
+    }
+    .rd-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .rd-section-title {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--rd-text);
+    }
+
+    /* BENTO PRICING GRIDS */
+    .rd-single-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .rd-bulk-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .rd-price-card {
+      background: var(--rd-surface);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--rd-border);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--rd-shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .rd-price-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .rd-price-card.is-featured {
+      background: var(--rd-surface-strong);
+      border: 1.5px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 24px 60px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    body.dark-mode .rd-price-card.is-featured {
+      border-color: rgba(129, 140, 248, 0.55);
+      box-shadow: 0 24px 60px rgba(99, 102, 241, 0.22);
+    }
+
+    .rd-card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .rd-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(99, 102, 241, 0.12);
+      color: #4f46e5;
+    }
+    body.dark-mode .rd-badge {
+      background: rgba(129, 140, 248, 0.18);
+      color: #a5b4fc;
+    }
+    .rd-badge-save {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(34, 197, 94, 0.14);
+      color: #15803d;
+    }
+    body.dark-mode .rd-badge-save {
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+    }
+    .rd-badge-recommend {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899);
+      color: #fff;
+    }
+
+    .rd-card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--rd-text);
+    }
+    .rd-card-meta {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+    body.dark-mode .rd-card-meta {
+      color: #a5b4fc;
+    }
+    .rd-card-desc {
+      font-size: 0.96rem;
+      color: var(--rd-muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .rd-price-block {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    body.dark-mode .rd-price-block {
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+    .rd-price-label {
+      font-size: 12px;
+      color: var(--rd-muted);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .rd-price-amount {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--rd-text);
+    }
+    .rd-price-unit {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--rd-muted);
+      margin-left: 4px;
+    }
+
+    .rd-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .rd-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #111827;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid #111827;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .rd-btn-primary:hover {
+      transform: translateY(-2px);
+      background: #1f2937;
+      color: #fff;
+    }
+    body.dark-mode .rd-btn-primary {
+      background: #fff;
+      color: #111;
+      border-color: #fff;
+    }
+
+    .rd-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--rd-surface-strong);
+      color: var(--rd-text);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: 1px solid var(--rd-border);
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .rd-btn-glass:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      color: #111;
+    }
+    body.dark-mode .rd-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .rd-detail-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--rd-text);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .rd-price-card:hover .rd-detail-pill {
+      background: #111827;
+      color: #fff;
+    }
+    body.dark-mode .rd-detail-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    body.dark-mode .rd-price-card:hover .rd-detail-pill {
+      background: #fff;
+      color: #111;
+    }
+
+    /* BOTTOM CTA BANNER */
+    .rd-cta-banner {
+      background: var(--rd-surface-strong);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--rd-border);
+      border-radius: 30px;
+      padding: 42px 28px;
+      text-align: center;
+      box-shadow: var(--rd-shadow);
+    }
+    .rd-cta-banner h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--rd-text);
+    }
+    .rd-cta-banner p {
+      color: var(--rd-muted);
+      max-width: 620px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .rd-footer {
+      padding: 24px 0 42px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--rd-muted);
+    }
+
+    @media (max-width: 991px) {
+      .rd-single-grid,
+      .rd-bulk-grid {
+        grid-template-columns: 1fr;
+      }
+      .rd-hero {
+        padding: 130px 16px 32px;
+      }
+    }
+  </style>
+</head>
 <body>
 
   <!-- ===============================
@@ -33,16 +380,8 @@
   <!-- ===============================
        NAVBAR
   =============================== -->
-
-  <nav
-    class="navbar navbar-expand-lg glass-navbar"
-    id="mainNavbar"
-  >
-
+  <nav class="navbar navbar-expand-lg glass-navbar" id="mainNavbar">
     <div class="container-fluid">
-
-      <!-- Mobile Toggle -->
-
       <button
         class="navbar-toggler border-0 shadow-none ms-auto"
         type="button"
@@ -55,183 +394,106 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-
-      <!-- Navigation -->
-
-      <div
-        class="collapse navbar-collapse justify-content-center"
-        id="portfolioNavbar"
-      >
-
+      <div class="collapse navbar-collapse justify-content-center" id="portfolioNavbar">
         <ul class="navbar-nav align-items-lg-center">
-
-
-          <!-- HOME -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="index.html"
-            >
-              Home
-            </a>
+            <a class="nav-link" href="index.html">Home</a>
           </li>
-
-
-          <!-- WORK -->
-
           <li class="nav-item dropdown magnetic-item">
-
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Work
             </a>
-
             <ul class="dropdown-menu glass-dropdown">
-
-              <li>
-                <a
-                  class="dropdown-item"
-                  href="work/graphic.html"
-                >
-                  Graphic
-                </a>
-              </li>
-
-              <li>
-                <a
-                  class="dropdown-item"
-                  href="work/editor.html"
-                >
-                  Video Editor
-                </a>
-              </li>
-
+              <li><a class="dropdown-item" href="work/graphic.html">Graphic</a></li>
+              <li><a class="dropdown-item" href="work/editor.html">Video Editor</a></li>
             </ul>
-
           </li>
-
-
-          <!-- PRICING -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="pricing.html"
-            >
-              Pricing
-            </a>
+            <a class="nav-link" href="pricing.html">Pricing</a>
           </li>
-
-
-          <!-- CONTACT -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="contact.html"
-            >
-              Contact
-            </a>
+            <a class="nav-link" href="contact.html">Contact</a>
           </li>
-
-
-                    <!-- ABOUT -->
           <li class="nav-item magnetic-item">
             <a class="nav-link" href="about.html">About</a>
           </li>
-
-          <!-- SEARCH BAR -->
           <li class="nav-item ms-lg-3 d-flex align-items-center">
             <div class="search-container position-relative">
               <input type="text" class="glass-search" placeholder="Search..." autocomplete="off">
               <div class="glass-search-results"></div>
             </div>
           </li>
-          <!-- THEME TOGGLE -->
           <li class="nav-item ms-lg-2 d-flex align-items-center">
             <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">🌙</button>
           </li>
         </ul>
-
       </div>
-
     </div>
-
   </nav>
 
   <!-- ===============================
        PRICING HERO
   =============================== -->
-
-  <section class="hero reveal" id="pricing-hero">
-    <h1>PRICING</h1>
+  <section class="rd-hero" id="pricing-hero">
+    <div class="container">
+      <h1 class="rd-hero-title reveal active">
+        PRICING &amp; <span class="rd-gradient-text">PACKAGES.</span>
+      </h1>
+      <p class="rd-hero-subtitle reveal active">
+        เรทราคาชัดเจน คุ้มค่า เลือกได้ทั้งแบบรายชิ้นและแพ็กเกจเหมาสำหรับแบรนด์ที่ต้องการลงคอนเทนต์ต่อเนื่อง
+      </p>
+    </div>
   </section>
 
-  <section class="skills-section">
+  <!-- ===============================
+       SINGLE SERVICES
+  =============================== -->
+  <section class="rd-section">
     <div class="container">
-      <div class="section-label reveal" style="text-align: center;">CHOOSE A SERVICE</div>
-      
-      <!-- Single Services -->
-      <div class="row justify-content-center" style="margin-bottom: 30px;">
-        <div class="col-md-5 mb-4">
-          <div class="skill-card reveal" style="height: 100%;">
-            <span class="skill-number">01</span>
-            <h3 style="margin-bottom: 20px;">ออกแบบกราฟิก</h3>
-            <p style="color: #444;">ออกแบบภาพโฆษณา แบนเนอร์ โพสต์โซเชียลมีเดีย และสื่อกราฟิกทุกชนิด</p>
-            <h4 style="font-size: 28px; font-weight: bold; margin-top: auto; color: #111;">เริ่มต้น 600.- <span style="font-size: 16px; font-weight: normal; color: #666;">/ รูป</span></h4>
-          </div>
-        </div>
-        <div class="col-md-5 mb-4">
-          <div class="skill-card reveal" style="height: 100%;">
-            <span class="skill-number">02</span>
-            <h3 style="margin-bottom: 20px;">ตัดต่อวิดีโอ</h3>
-            <p style="color: #444;">ตัดต่อคลิปสั้น Reels, TikTok, YouTube พร้อมใส่ Effect, เสียงประกอบ และซับไตเติล</p>
-            <h4 style="font-size: 28px; font-weight: bold; margin-top: auto; color: #111;">เริ่มต้น 700.- <span style="font-size: 16px; font-weight: normal; color: #666;">/ คลิป</span></h4>
-          </div>
+      <div class="rd-section-head reveal active">
+        <div>
+          <div class="rd-eyebrow">CHOOSE A SERVICE</div>
+          <h2 class="rd-section-title">บริการรายชิ้น</h2>
         </div>
       </div>
 
-      <div class="section-label reveal" style="text-align: center; margin-top: 20px;">BULK PACKAGES (แบบเหมา)</div>
+      <div class="rd-single-grid">
+        <!-- Graphic -->
+        <div class="rd-price-card reveal active">
+          <div class="rd-card-header-row">
+            <span class="rd-badge">GRAPHIC</span>
+          </div>
+          <h3 class="rd-card-title">ออกแบบกราฟิก</h3>
+          <p class="rd-card-desc">ออกแบบภาพโฆษณาและสื่อกราฟิกทุกชนิด</p>
 
-      <!-- Bulk Packages -->
-      <div class="row justify-content-center" style="margin-bottom: 70px;">
-        <div class="col-md-4 mb-4">
-          <div class="skill-card reveal" data-bs-toggle="modal" data-bs-target="#package01Modal" style="height: 100%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 22px 55px rgba(30,30,50,0.11); cursor: pointer;">
-            <span class="skill-number">PACKAGE 01</span>
-            <h3 style="margin-bottom: 20px;">กราฟิก 10 รูปขึ้นไป</h3>
-            <p style="color: #444;">เหมาะสำหรับแบรนด์เล็ก ๆ ที่ต้องการคอนเทนต์ลงเพจอย่างต่อเนื่องและคุ้มค่าที่สุด</p>
-            <h4 style="font-size: 28px; font-weight: bold; margin-top: auto; color: #111;">500.- <span style="font-size: 16px; font-weight: normal; color: #666;">/ รูป</span></h4>
-            <div style="position: absolute; bottom: 20px; right: 25px; opacity: 0.5;">
-              <span style="font-size: 12px; font-weight: 500; letter-spacing: 1px;">คลิกดูรายละเอียด &#8594;</span>
+          <div class="rd-price-block">
+            <div>
+              <span class="rd-price-label">ราคาเริ่มต้น</span>
+              <span class="rd-price-amount">600.-</span><span class="rd-price-unit">/ รูป</span>
+            </div>
+            <div class="rd-card-actions m-0">
+              <a href="work/graphic.html" class="rd-btn-glass">ดูผลงาน</a>
+              <a href="contact.html" class="rd-btn-primary">สอบถามคิวงาน &rarr;</a>
             </div>
           </div>
         </div>
-        <div class="col-md-4 mb-4">
-          <div class="skill-card reveal" data-bs-toggle="modal" data-bs-target="#package02Modal" style="height: 100%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 22px 55px rgba(30,30,50,0.11); cursor: pointer;">
-            <span class="skill-number">PACKAGE 02</span>
-            <h3 style="margin-bottom: 20px;">วิดีโอ 10 คลิปขึ้นไป</h3>
-            <p style="color: #444;">สำหรับสาย Content เพื่อสร้าง Awareness และ Branding ให้เป็นที่รู้จัก</p>
-            <h4 style="font-size: 28px; font-weight: bold; margin-top: auto; color: #111;">600.- <span style="font-size: 16px; font-weight: normal; color: #666;">/ คลิป</span></h4>
-            <div style="position: absolute; bottom: 20px; right: 25px; opacity: 0.5;">
-              <span style="font-size: 12px; font-weight: 500; letter-spacing: 1px;">คลิกดูรายละเอียด &#8594;</span>
-            </div>
+
+        <!-- Video -->
+        <div class="rd-price-card reveal active">
+          <div class="rd-card-header-row">
+            <span class="rd-badge">VIDEO</span>
           </div>
-        </div>
-        <div class="col-md-4 mb-4">
-          <div class="skill-card reveal" data-bs-toggle="modal" data-bs-target="#package03Modal" style="height: 100%; background: rgba(255, 255, 255, 0.55); box-shadow: 0 22px 55px rgba(30,30,50,0.11); cursor: pointer;">
-            <span class="skill-number">PACKAGE 03</span>
-            <h3 style="margin-bottom: 10px;">ภาพกราฟิก + คลิปวิดีโอ</h3>
-            <p style="color: #444; font-weight: 500; margin-bottom: 15px;">(กราฟิก 15 รูป / คลิปวิดีโอ 20 คลิป)</p>
-            <p style="color: #444;">ครอบคลุมทุกความต้องการให้แบรนด์เป็นที่รู้จักมากขึ้น</p>
-            <h4 style="font-size: 28px; font-weight: bold; margin-top: auto; color: #111;">ติดต่อสอบถาม</h4>
-            <div style="position: absolute; bottom: 20px; right: 25px; opacity: 0.5;">
-              <span style="font-size: 12px; font-weight: 500; letter-spacing: 1px;">คลิกดูรายละเอียด &#8594;</span>
+          <h3 class="rd-card-title">ตัดต่อวิดีโอ</h3>
+          <p class="rd-card-desc">ตัดต่อคลิปสั้น Reels, TikTok, พร้อมใส่ Effect, เสียงประกอบ และซับไตเติล</p>
+
+          <div class="rd-price-block">
+            <div>
+              <span class="rd-price-label">ราคาเริ่มต้น</span>
+              <span class="rd-price-amount">700.-</span><span class="rd-price-unit">/ คลิป</span>
+            </div>
+            <div class="rd-card-actions m-0">
+              <a href="work/editor.html" class="rd-btn-glass">ดูผลงาน</a>
+              <a href="contact.html" class="rd-btn-primary">สอบถามคิวงาน &rarr;</a>
             </div>
           </div>
         </div>
@@ -240,56 +502,117 @@
   </section>
 
   <!-- ===============================
-       MODALS
+       BULK PACKAGES
   =============================== -->
-  <!-- Modal for Package 01 -->
-  <div class="modal fade" id="package01Modal" tabindex="-1" aria-labelledby="package01ModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-modal">
-        <div class="modal-header">
-          <h5 class="modal-title" id="package01ModalLabel" style="font-weight: 700; color: #111;">รายละเอียดแพ็กเกจ 01</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          Test 01
+  <section class="rd-section pt-2">
+    <div class="container">
+      <div class="rd-section-head reveal active">
+        <div>
+          <div class="rd-eyebrow">BULK PACKAGES</div>
+          <h2 class="rd-section-title">แพ็กเกจแบบเหมา</h2>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Modal for Package 02 -->
-  <div class="modal fade" id="package02Modal" tabindex="-1" aria-labelledby="package02ModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-modal">
-        <div class="modal-header">
-          <h5 class="modal-title" id="package02ModalLabel" style="font-weight: 700; color: #111;">รายละเอียดแพ็กเกจ 02</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          Test 02
-        </div>
-      </div>
-    </div>
-  </div>
+      <div class="rd-bulk-grid">
+        <!-- Bulk Graphic -->
+        <div class="rd-price-card reveal active">
+          <div class="rd-card-header-row">
+            <span class="rd-badge-save">ประหยัด 100.-/รูป</span>
+          </div>
+          <h3 class="rd-card-title">กราฟิก 10 รูปขึ้นไป</h3>
+          <p class="rd-card-desc">เหมาะสำหรับแบรนด์ที่ต้องการคอนเทนต์ลงเพจอย่างต่อเนื่องและคุ้มค่าที่สุด</p>
 
-  <!-- Modal for Package 03 -->
-  <div class="modal fade" id="package03Modal" tabindex="-1" aria-labelledby="package03ModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content glass-modal">
-        <div class="modal-header">
-          <h5 class="modal-title" id="package03ModalLabel" style="font-weight: 700; color: #111;">รายละเอียดแพ็กเกจ 03</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="rd-price-block">
+            <div>
+              <span class="rd-price-label">เหลือเพียง</span>
+              <span class="rd-price-amount">500.-</span><span class="rd-price-unit">/ รูป</span>
+            </div>
+            <a href="contact.html" class="rd-detail-pill text-decoration-none">สอบถามคิวงาน &rarr;</a>
+          </div>
         </div>
-        <div class="modal-body">
-          Test 03
+
+        <!-- Bulk Video -->
+        <div class="rd-price-card reveal active">
+          <div class="rd-card-header-row">
+            <span class="rd-badge-save">ประหยัด 100.-/คลิป</span>
+          </div>
+          <h3 class="rd-card-title">วิดีโอ 10 คลิปขึ้นไป</h3>
+          <p class="rd-card-desc">แพ็กเกจสำหรับทำคลิปสั้น หรืออัปเดตช่องอย่างสม่ำเสมอ</p>
+
+          <div class="rd-price-block">
+            <div>
+              <span class="rd-price-label">เหลือเพียง</span>
+              <span class="rd-price-amount">600.-</span><span class="rd-price-unit">/ คลิป</span>
+            </div>
+            <a href="contact.html" class="rd-detail-pill text-decoration-none">สอบถามคิวงาน &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Bulk Combo (Featured) -->
+        <div class="rd-price-card is-featured reveal active">
+          <div class="rd-card-header-row">
+            <span class="rd-badge-recommend">RECOMMENDED</span>
+          </div>
+          <h3 class="rd-card-title">กราฟิก + วิดีโอ</h3>
+          <div class="rd-card-meta">กราฟิก 15 รูป / คลิปวิดีโอ 20 คลิป</div>
+          <p class="rd-card-desc">เหมาะกับแบรนด์เริ่มต้นที่ต้องการมี Content ลงช่องทางอย่างสม่ำเสมอ</p>
+
+          <div class="rd-price-block">
+            <div>
+              <span class="rd-price-label">ราคาพิเศษแบบเหมา</span>
+              <span class="rd-price-amount" style="font-size: 1.6rem;">ติดต่อสอบถาม</span>
+            </div>
+            <a href="contact.html" class="rd-detail-pill text-decoration-none">สอบถามคิวงาน &rarr;</a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ===============================
+       BOTTOM CTA
+  =============================== -->
+  <section class="rd-section pt-2">
+    <div class="container">
+      <div class="rd-cta-banner reveal active">
+        <div class="rd-eyebrow">CUSTOM BRIEF</div>
+        <h2>ต้องการปรับแพ็กเกจให้เหมาะกับแบรนด์?</h2>
+        <p>ส่งบรีฟ สอบถามคิวงาน<br>หรือปรึกษาจำนวนชิ้นงานและงบประมาณได้ทันที ยินดีให้คำปรึกษาครับ</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="contact.html" class="rd-btn-primary">ติดต่อสอบถามเลย &rarr;</a>
+          <a href="work/editor.html" class="rd-btn-glass">ดูผลงานวิดีโอ</a>
+          <a href="work/graphic.html" class="rd-btn-glass">ดูผลงานกราฟิก</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================
+       AI ELEMENT NOTICE
+  =============================== -->
+  <section class="rd-section pt-0 pb-4">
+    <div class="container">
+      <div class="ai-notice-box reveal active">
+        <div class="ai-notice-title">*Noted</div>
+        <p class="mb-3">
+          ในส่วนของรูปภาพ และวิดีโอ Element บางชิ้นสำหรับตกแต่งชิ้นงาน เช่น ภาพนางแบบ (กรณีลูกค้าไม่มีรูปภาพนางแบบมาให้) ขออนุญาตใช้การ Generate โดย AI ด้วยเครื่องมือที่มีอยู่เพื่อให้ตอบโจทย์กับสินค้าของแบรนด์ลูกค้าได้มากขึ้น ทั้งนี้ทั้งนั้นลูกค้าสามารถแจ้งความประสงค์ตั้งแต่เริ่มงานได้ว่า Concern เกี่ยวกับงานที่มี Element AI เข้ามาเกี่ยวข้อง เมื่อลูกค้าแจ้งมา ผู้รับจ้างจะไม่นำ AI เข้ามาผลิตชิ้นงานครับ
+        </p>
+        <div class="ai-notice-title">*Noted 2</div>
+        <p class="mb-0">
+          การใช้ AI Generated องค์ประกอบ หมายถึง การเจนองค์ประกอบบางอย่างที่ไม่สามารถหาได้ (ยกตัวอย่างเช่น ภาพนางแบบถือสินค้า กรณีที่ผู้ว่าจ้างไม่ได้มีรูปนางแบบมาด้วยแต่อยากให้มีรูปนางแบบเข้ามาประกอบในงาน) ซึ่งผู้รับจ้างจะไม่ได้จบงานด้วย AI ตั้งแต่ Process แรกจนจบ จะมีการแจ้งลูกค้าทุกงาน หากลูกค้ามีความกังวล สามารถแจ้งผู้รับจ้างก่อนทำการเริ่มงานได้ทันทีครับ
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rd-footer">
+    <div class="container">
+      &copy; 2026 Win Portfolio &bull; Video Editing &amp; Graphic Design
+    </div>
+  </footer>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
-
 </body>
 </html>
