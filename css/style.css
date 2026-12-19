@@ -1043,16 +1043,7 @@ body.dark-mode .theme-tooltip::before {
   animation: pulse-anim 2s infinite ease-in-out;
 }
 
-/* Visual adjustment for images with transparent padding */
-.tool-item img[alt="ChatGPT"] {
-  transform: scale(1.3);
-}
-.tool-item img[alt="Gemini"] {
-  transform: scale(1.4);
-}
-.tool-item img[alt="CapCut"] {
-  transform: scale(1.15);
-}
+
 
 /* Project Header (Glass Pill) */
 .project-header {
