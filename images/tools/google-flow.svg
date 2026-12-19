@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <title>Google Flow</title>
+  <defs>
+    <linearGradient id="gflow-a" x1="2" y1="4" x2="22" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="50%" stop-color="#34A853"/>
+      <stop offset="100%" stop-color="#FBBC05"/>
+    </linearGradient>
+    <linearGradient id="gflow-b" x1="4" y1="18" x2="20" y2="6" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EA4335"/>
+      <stop offset="55%" stop-color="#4285F4"/>
+      <stop offset="100%" stop-color="#24C1E0"/>
+    </linearGradient>
+  </defs>
+  <path d="M4.5 7.5C6.8 4.5 10.6 4.5 13 7.5C15.4 10.5 18.8 10.5 21 7.5" stroke="url(#gflow-a)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M3 13C5.8 9.6 9.8 9.6 12.5 13C15.2 16.4 18.7 16.4 21 13" stroke="url(#gflow-b)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M4.5 18.5C6.8 15.5 10.6 15.5 13 18.5C15.4 21.5 18.8 21.5 21 18.5" stroke="url(#gflow-a)" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+</svg>
