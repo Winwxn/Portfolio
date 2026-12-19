@@ -112,6 +112,59 @@ document.addEventListener("DOMContentLoaded", () => {
     return '';
   }
 
+  function buildVideoFacadeHtml(driveId, title, deferred) {
+    const thumbUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`;
+    const imgAttr = deferred ? `data-src="${thumbUrl}"` : `src="${thumbUrl}"`;
+    const safeTitle = (title || 'Video').replace(/"/g, '&quot;');
+    return `
+      <div class="video-facade" role="button" tabindex="0" data-drive-id="${driveId}" data-title="${safeTitle}" aria-label="เล่นวิดีโอ ${safeTitle}">
+        <img class="video-facade-thumb" ${imgAttr} loading="lazy" alt="${safeTitle}">
+        <span class="video-play-btn" aria-hidden="true"></span>
+      </div>
+    `;
+  }
+
+  function resetVideoFacade(facade) {
+    if (!facade || !facade.classList.contains('is-playing')) return;
+    const driveId = facade.getAttribute('data-drive-id');
+    const safeTitle = (facade.getAttribute('data-title') || 'Video').replace(/"/g, '&quot;');
+    facade.classList.remove('is-playing');
+    facade.innerHTML = `
+      <img class="video-facade-thumb" src="https://drive.google.com/thumbnail?id=${driveId}&sz=w800" loading="lazy" alt="${safeTitle}">
+      <span class="video-play-btn" aria-hidden="true"></span>
+    `;
+  }
+
+  function activateVideoFacade(facade) {
+    if (!facade || facade.classList.contains('is-playing')) return;
+    const driveId = facade.getAttribute('data-drive-id');
+    if (!driveId) return;
+    document.querySelectorAll('.video-facade.is-playing').forEach(other => {
+      if (other !== facade) resetVideoFacade(other);
+    });
+    facade.classList.add('is-playing');
+    facade.innerHTML = `<iframe src="https://drive.google.com/file/d/${driveId}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  }
+
+  function bindVideoFacadeEvents(rootEl) {
+    if (!rootEl || rootEl.dataset.facadeBound) return;
+    rootEl.dataset.facadeBound = '1';
+    rootEl.addEventListener('click', (e) => {
+      const facade = e.target.closest('.video-facade');
+      if (facade && !facade.classList.contains('is-playing')) {
+        activateVideoFacade(facade);
+      }
+    });
+    rootEl.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const facade = e.target.closest('.video-facade');
+      if (facade && !facade.classList.contains('is-playing')) {
+        e.preventDefault();
+        activateVideoFacade(facade);
+      }
+    });
+  }
+
   function hydrateMediaInElement(rootEl) {
     if (!rootEl) return;
     const deferred = rootEl.querySelectorAll('iframe[data-src], img[data-src]');
@@ -125,6 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function pauseIframesInElement(rootEl) {
     if (!rootEl) return;
+    rootEl.querySelectorAll('.video-facade.is-playing').forEach(resetVideoFacade);
     const iframes = rootEl.querySelectorAll('iframe');
     iframes.forEach(iframe => {
       const currentSrc = iframe.getAttribute('src');
@@ -232,7 +286,7 @@ document.addEventListener("DOMContentLoaded", () => {
         
         if (type === 'video') {
            if (driveId) {
-             mediaHtml = `<iframe data-src="https://drive.google.com/file/d/${driveId}/preview" loading="lazy" width="100%" height="100%" style="border:none; border-radius: 12px; min-height: 55vh; background: #000;"></iframe>`;
+             mediaHtml = buildVideoFacadeHtml(driveId, item.description, true);
            } else {
              mediaHtml = `<div class="p-5 text-secondary border border-dashed rounded">Invalid Google Drive Link</div>`;
            }
@@ -271,6 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     html += `</div></div>`;
     container.innerHTML = html;
+    if (type === 'video') bindVideoFacadeEvents(container);
 
     // ผูกการทำงานของปุ่มแท็บเลือกแบรนด์ (Brand Filter Tabs)
     const filterBars = container.querySelectorAll('.brand-filter-bar');
@@ -363,7 +418,7 @@ document.addEventListener("DOMContentLoaded", () => {
       
       if (type === 'video') {
          if (driveId) {
-           mediaHtml = `<iframe src="https://drive.google.com/file/d/${driveId}/preview" width="100%" height="100%" style="border:none; border-radius: 12px; min-height: 55vh; background: #000;"></iframe>`;
+           mediaHtml = buildVideoFacadeHtml(driveId, item.description, false);
          } else {
            mediaHtml = `<div class="p-5 text-secondary border border-dashed rounded">Invalid Google Drive Link</div>`;
          }
@@ -393,6 +448,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
 
     container.innerHTML = html;
+    if (type === 'video') bindVideoFacadeEvents(container);
   }
 
   function extractDriveId(url) {
