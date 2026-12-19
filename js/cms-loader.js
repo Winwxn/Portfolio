@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
           
           renderHighlights(highlightVideoProjects, hlDiv, 'video');
           renderProjects(videoProjects, prjDiv, 'video');
-          waitForMediaToLoad(videoContainer);
+          waitForMediaToLoad(hlDiv);
         }
         
         if (graphicContainer) {
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
           
           renderHighlights(highlightGraphicProjects, hlDiv, 'image');
           renderProjects(graphicProjects, prjDiv, 'image');
-          waitForMediaToLoad(graphicContainer);
+          waitForMediaToLoad(hlDiv);
         }
       })
       .catch(err => {
@@ -112,11 +112,22 @@ document.addEventListener("DOMContentLoaded", () => {
     return '';
   }
 
+  function hydrateMediaInElement(rootEl) {
+    if (!rootEl) return;
+    const deferred = rootEl.querySelectorAll('iframe[data-src], img[data-src]');
+    deferred.forEach(el => {
+      const col = el.closest('.project-item-col');
+      if (col && col.classList.contains('d-none')) return;
+      el.setAttribute('src', el.getAttribute('data-src'));
+      el.removeAttribute('data-src');
+    });
+  }
+
   function pauseIframesInElement(rootEl) {
     if (!rootEl) return;
     const iframes = rootEl.querySelectorAll('iframe');
     iframes.forEach(iframe => {
-      const currentSrc = iframe.src;
+      const currentSrc = iframe.getAttribute('src');
       if (currentSrc) {
         iframe.src = '';
         iframe.src = currentSrc;
@@ -221,15 +232,15 @@ document.addEventListener("DOMContentLoaded", () => {
         
         if (type === 'video') {
            if (driveId) {
-             mediaHtml = `<iframe src="https://drive.google.com/file/d/${driveId}/preview" width="100%" height="100%" style="border:none; border-radius: 12px; min-height: 55vh; background: #000;"></iframe>`;
+             mediaHtml = `<iframe data-src="https://drive.google.com/file/d/${driveId}/preview" loading="lazy" width="100%" height="100%" style="border:none; border-radius: 12px; min-height: 55vh; background: #000;"></iframe>`;
            } else {
              mediaHtml = `<div class="p-5 text-secondary border border-dashed rounded">Invalid Google Drive Link</div>`;
            }
         } else {
            if (driveId) {
-             mediaHtml = `<img src="https://lh3.googleusercontent.com/d/${driveId}" class="img-fluid rounded-3 shadow-sm" style="width:100%; object-fit:contain;" alt="${item.description}">`;
+             mediaHtml = `<img data-src="https://lh3.googleusercontent.com/d/${driveId}=w900" loading="lazy" class="img-fluid rounded-3 shadow-sm" style="width:100%; object-fit:contain;" alt="${item.description}">`;
            } else {
-             mediaHtml = `<img src="${item.url}" class="img-fluid rounded-3 shadow-sm" style="width:100%; object-fit:contain;" alt="${item.description}">`;
+             mediaHtml = `<img data-src="${item.url}" loading="lazy" class="img-fluid rounded-3 shadow-sm" style="width:100%; object-fit:contain;" alt="${item.description}">`;
            }
         }
 
@@ -284,6 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (shouldShow) {
               col.classList.remove('d-none');
+              hydrateMediaInElement(col);
               visibleCount++;
             } else {
               if (!col.classList.contains('d-none') && type === 'video') {
@@ -305,9 +317,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // เพิ่มระบบเลื่อนหน้าจอ (Scroll) อัตโนมัติเมื่อกดเปิด Accordion และหยุดวิดีโอเมื่อพับเก็บ
+    // โหลดวิดีโอ/รูปภาพเฉพาะเมื่อกดเปิด Accordion + เลื่อนหน้าจออัตโนมัติ และหยุดวิดีโอเมื่อพับเก็บ
     const collapseElements = container.querySelectorAll('.accordion-collapse');
     collapseElements.forEach(el => {
+      el.addEventListener('show.bs.collapse', function (e) {
+        hydrateMediaInElement(e.target);
+      });
+
       el.addEventListener('shown.bs.collapse', function (e) {
         const header = e.target.previousElementSibling;
         const headerOffset = header.getBoundingClientRect().top + window.scrollY;
@@ -353,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
          }
       } else {
          if (driveId) {
-           mediaHtml = `<img src="https://lh3.googleusercontent.com/d/${driveId}" class="img-fluid rounded-3 shadow-sm" style="width:100%; object-fit:contain;" alt="${item.description}">`;
+           mediaHtml = `<img src="https://lh3.googleusercontent.com/d/${driveId}=w900" class="img-fluid rounded-3 shadow-sm" style="width:100%; object-fit:contain;" alt="${item.description}">`;
          } else {
            mediaHtml = `<img src="${item.url}" class="img-fluid rounded-3 shadow-sm" style="width:100%; object-fit:contain;" alt="${item.description}">`;
          }
