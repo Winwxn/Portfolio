@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work - Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ===============================
+       FULL-SCREEN SPLIT WORK HUB
+    =============================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0d14;
+    }
+
+    .work-split-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      background: #0b0d14;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .work-split-overlay.is-visible {
+      opacity: 1;
+    }
+
+    /* Close Button (X) -> returns to Home (index.html) */
+    .work-split-close {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 100001;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease, color 0.25s ease;
+    }
+    .work-split-close.is-visible {
+      opacity: 1;
+    }
+    .work-split-close:hover {
+      transform: rotate(90deg) scale(1.08);
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+    }
+
+    /* Split Panel */
+    .work-split-panel {
+      position: relative;
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 36px;
+      text-decoration: none;
+      overflow: hidden;
+      transition: flex 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-split-panel:hover {
+      flex: 1.18 1 50%;
+    }
+
+    /* Left: Graphic Design (Light Frosted Aesthetic) */
+    .work-panel-graphic {
+      background:
+        radial-gradient(circle at 25% 20%, rgba(191, 219, 254, 0.95), transparent 52%),
+        radial-gradient(circle at 80% 80%, rgba(251, 207, 232, 0.9), transparent 55%),
+        linear-gradient(145deg, #f8fafc 0%, #eef2ff 50%, #fdf2f8 100%);
+      color: #0f172a;
+      border-right: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    /* Right: Video Editor (Dark Opposite with matching radial gradient depth) */
+    .work-panel-editor {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(59, 130, 246, 0.28), transparent 52%),
+        radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.22), transparent 55%),
+        linear-gradient(145deg, #0b0d14 0%, #111420 50%, #16111f 100%);
+      color: #f8fafc;
+    }
+
+    .work-panel-content {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+      padding: 36px 32px;
+      border-radius: 30px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .work-split-panel:hover .work-panel-content {
+      transform: translateY(-6px);
+    }
+
+    .work-panel-graphic .work-panel-content {
+      background: rgba(255, 255, 255, 0.52);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    }
+    .work-panel-editor .work-panel-content {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .work-panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .work-panel-graphic .work-panel-badge {
+      background: rgba(99, 102, 241, 0.12);
+      color: #4f46e5;
+    }
+    .work-panel-editor .work-panel-badge {
+      background: rgba(129, 140, 248, 0.2);
+      color: #c7d2fe;
+    }
+
+    .work-panel-title {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 12px;
+    }
+
+    .work-panel-desc {
+      font-size: 1rem;
+      line-height: 1.65;
+      margin: 0 0 26px;
+      opacity: 0.78;
+    }
+
+    .work-panel-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .work-panel-graphic .work-panel-cta {
+      background: #0f172a;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
+    }
+    .work-panel-editor .work-panel-cta {
+      background: #fff;
+      color: #0f172a;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .work-split-panel:hover .work-panel-cta {
+      transform: scale(1.04);
+    }
+
+    .work-panel-count {
+      display: block;
+      margin-top: 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      opacity: 0.65;
+    }
+
+    @media (max-width: 768px) {
+      .work-split-overlay {
+        flex-direction: column;
+      }
+      .work-panel-graphic {
+        border-right: none;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      }
+      .work-split-panel {
+        padding: 24px 20px;
+      }
+      .work-split-panel:hover {
+        flex: 1 1 50%;
+      }
+      .work-panel-content {
+        padding: 24px 20px;
+      }
+      .work-split-close {
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Close Button (X) -> back to Home -->
+  <a href="index.html" class="work-split-close" id="work-close-btn" aria-label="กลับหน้าแรก" title="กลับหน้าแรก (Home)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </a>
+
+  <main class="work-split-overlay" id="work-overlay">
+    <!-- LEFT: GRAPHIC DESIGN -->
+    <a href="work/graphic.html" class="work-split-panel work-panel-graphic" data-fade-nav>
+      <div class="work-panel-content">
+        <span class="work-panel-badge">GRAPHIC</span>
+        <h1 class="work-panel-title">Graphic<br>Design</h1>
+        <p class="work-panel-desc">ออกแบบ Artwork โซเชียลมีเดีย ภาพโฆษณา และสื่อกราฟิกทุกชนิด</p>
+        <span class="work-panel-cta">เข้าชมผลงานกราฟิก &rarr;</span>
+        <span class="work-panel-count" id="count-graphic">กำลังโหลดจำนวนผลงาน...</span>
+      </div>
+    </a>
+
+    <!-- RIGHT: VIDEO EDITOR -->
+    <a href="work/editor.html" class="work-split-panel work-panel-editor" data-fade-nav>
+      <div class="work-panel-content">
+        <span class="work-panel-badge">VIDEO</span>
+        <h1 class="work-panel-title">Video<br>Editor</h1>
+        <p class="work-panel-desc">ตัดต่อคลิปสั้น Reels, TikTok, คลิปโฆษณา และคอนเทนต์แบรนด์</p>
+        <span class="work-panel-cta">เข้าชมผลงานวิดีโอ &rarr;</span>
+        <span class="work-panel-count" id="count-editor">กำลังโหลดจำนวนผลงาน...</span>
+      </div>
+    </a>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const overlay = document.getElementById('work-overlay');
+      const closeBtn = document.getElementById('work-close-btn');
+
+      const showHub = () => {
+        requestAnimationFrame(() => {
+          overlay.classList.add('is-visible');
+          closeBtn.classList.add('is-visible');
+        });
+      };
+
+      const fadeAndGo = (url) => {
+        overlay.classList.remove('is-visible');
+        closeBtn.classList.remove('is-visible');
+        setTimeout(() => { window.location.href = url; }, 280);
+      };
+
+      showHub();
+      window.addEventListener('pageshow', showHub);
+
+      closeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        fadeAndGo(closeBtn.getAttribute('href'));
+      });
+
+      document.querySelectorAll('[data-fade-nav]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          fadeAndGo(link.getAttribute('href'));
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') fadeAndGo('index.html');
+      });
+
+      fetch('data/database.json?t=' + Date.now())
+        .then(r => r.json())
+        .then(data => {
+          const projects = data.projects || [];
+          let graphicCount = 0;
+          let videoCount = 0;
+
+          projects.forEach(p => {
+            if (p.category === 'Graphic Design' && Array.isArray(p.items)) graphicCount += p.items.length;
+            if (p.category === 'Video Editor' && Array.isArray(p.items)) videoCount += p.items.length;
+          });
+
+          const cg = document.getElementById('count-graphic');
+          const ce = document.getElementById('count-editor');
+          if (cg) cg.textContent = `${graphicCount} ผลงาน`;
+          if (ce) ce.textContent = `${videoCount} ผลงาน`;
+        })
+        .catch(() => {});
+    });
+  </script>
+</body>
+</html>
