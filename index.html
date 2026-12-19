@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
   <title>Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Bootstrap -->
   <link
@@ -16,8 +16,412 @@
   >
 
   <link rel="stylesheet" href="css/style.css">
-</head>
 
+  <style>
+    /* ===============================
+       HOMEPAGE — MODERN BENTO GLASS
+    =============================== */
+    :root {
+      --rd-surface: rgba(255, 255, 255, 0.56);
+      --rd-surface-strong: rgba(255, 255, 255, 0.78);
+      --rd-border: rgba(255, 255, 255, 0.78);
+      --rd-text: #0f172a;
+      --rd-muted: #475569;
+      --rd-shadow: 0 20px 50px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      color: var(--rd-text);
+      overflow-x: hidden;
+    }
+
+    body.dark-mode {
+      --rd-surface: rgba(24, 24, 28, 0.68);
+      --rd-surface-strong: rgba(32, 32, 38, 0.85);
+      --rd-border: rgba(255, 255, 255, 0.11);
+      --rd-text: #f8fafc;
+      --rd-muted: #94a3b8;
+      --rd-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Navbar Brand */
+    .navbar-brand-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      color: var(--rd-text);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    body.dark-mode .navbar-brand-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #ec4899);
+    }
+
+    /* HERO */
+    .rd-hero {
+      padding: 155px 20px 64px;
+      position: relative;
+    }
+
+    .rd-hero-title {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-size: clamp(2.6rem, 6vw, 4.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 18px;
+      color: var(--rd-text);
+    }
+
+    .rd-hero-title .rd-gradient-text {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 52%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .rd-hero-subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+      color: var(--rd-muted);
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .rd-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .rd-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: #111827;
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid #111827;
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .rd-btn-primary:hover {
+      transform: translateY(-2px);
+      background: #1f2937;
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(17, 24, 39, 0.28);
+    }
+    body.dark-mode .rd-btn-primary {
+      background: #fff;
+      color: #111;
+      border-color: #fff;
+    }
+
+    .rd-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--rd-surface-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--rd-text);
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      border: 1px solid var(--rd-border);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .rd-btn-glass:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      color: #111;
+    }
+    body.dark-mode .rd-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    /* Quick Stats Strip */
+    .rd-stats-bar {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(130px, 1fr));
+      gap: 0;
+      background: var(--rd-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--rd-border);
+      border-radius: 22px;
+      box-shadow: var(--rd-shadow);
+      overflow: hidden;
+      max-width: 380px;
+      width: 100%;
+    }
+    .rd-stat-item {
+      padding: 16px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .rd-stat-item + .rd-stat-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 22%;
+      height: 56%;
+      width: 1px;
+      background: rgba(15, 23, 42, 0.1);
+    }
+    body.dark-mode .rd-stat-item + .rd-stat-item::before {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .rd-stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--rd-text);
+    }
+    .rd-stat-label {
+      font-size: 12px;
+      color: var(--rd-muted);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* SECTION HEADERS */
+    .rd-section {
+      padding: 44px 0 56px;
+    }
+    .rd-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .rd-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6366f1;
+      margin-bottom: 6px;
+    }
+    .rd-section-title {
+      font-family: 'Plus Jakarta Sans', 'Kanit', sans-serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--rd-text);
+    }
+
+    /* SERVICE CARDS (BENTO) */
+    .rd-services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .rd-bento-card {
+      background: var(--rd-surface);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid var(--rd-border);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--rd-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+    .rd-bento-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .rd-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .rd-card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.12);
+      color: #4f46e5;
+      margin-bottom: 8px;
+    }
+    body.dark-mode .rd-card-num {
+      background: rgba(129, 140, 248, 0.18);
+      color: #a5b4fc;
+    }
+    .rd-card-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--rd-text);
+    }
+    .rd-card-desc {
+      font-size: 0.92rem;
+      color: var(--rd-muted);
+      margin: 0;
+    }
+    .rd-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      background: var(--rd-surface-strong);
+      color: var(--rd-text);
+      border: 1px solid var(--rd-border);
+      transition: all 0.22s ease;
+    }
+    .rd-card-link:hover {
+      background: #111827;
+      color: #fff;
+      border-color: #111827;
+    }
+    body.dark-mode .rd-card-link:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    .rd-slider-frame {
+      width: 100%;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    /* TOOLS BENTO */
+    .rd-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .rd-tool-card {
+      background: var(--rd-surface);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--rd-border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--rd-shadow);
+    }
+    .rd-tool-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rd-muted);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* BOTTOM CTA BANNER */
+    .rd-cta-banner {
+      background: var(--rd-surface-strong);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--rd-border);
+      border-radius: 30px;
+      padding: 44px 32px;
+      text-align: center;
+      box-shadow: var(--rd-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .rd-cta-banner h2 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--rd-text);
+    }
+    .rd-cta-banner p {
+      color: var(--rd-muted);
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .rd-footer {
+      padding: 28px 0 42px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--rd-muted);
+    }
+
+    @media (max-width: 991px) {
+      .rd-services-grid,
+      .rd-tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .rd-hero {
+        padding: 130px 16px 44px;
+      }
+    }
+    @media (max-width: 576px) {
+      .rd-stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .rd-stat-item {
+        padding: 14px 8px;
+      }
+      .rd-bento-card {
+        padding: 20px;
+      }
+      .rd-slider-frame {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
 <body>
 
   <!-- ===============================
@@ -33,16 +437,11 @@
   <!-- ===============================
        NAVBAR
   =============================== -->
-
-  <nav
-    class="navbar navbar-expand-lg glass-navbar"
-    id="mainNavbar"
-  >
-
+  <nav class="navbar navbar-expand-lg glass-navbar" id="mainNavbar">
     <div class="container-fluid">
-
-      <!-- Mobile Toggle -->
-
+      <a class="navbar-brand-pill d-lg-none" href="index.html">
+        <span class="brand-dot"></span> WINPORT
+      </a>
       <button
         class="navbar-toggler border-0 shadow-none ms-auto"
         type="button"
@@ -55,321 +454,214 @@
         <span class="navbar-toggler-icon"></span>
       </button>
 
-
-      <!-- Navigation -->
-
-      <div
-        class="collapse navbar-collapse justify-content-center"
-        id="portfolioNavbar"
-      >
-
+      <div class="collapse navbar-collapse justify-content-center" id="portfolioNavbar">
         <ul class="navbar-nav align-items-lg-center">
-
-
-          <!-- HOME -->
-
-          <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="index.html"
-            >
-              Home
+          <li class="nav-item me-lg-2 d-none d-lg-flex align-items-center">
+            <a class="navbar-brand-pill" href="index.html">
+              <span class="brand-dot"></span> WINPORT
             </a>
           </li>
-
-
-          <!-- WORK -->
-
+          <li class="nav-item magnetic-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
           <li class="nav-item dropdown magnetic-item">
-
-            <a
-              class="nav-link dropdown-toggle"
-              href="#"
-              role="button"
-              data-bs-toggle="dropdown"
-              aria-expanded="false"
-            >
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               Work
             </a>
-
             <ul class="dropdown-menu glass-dropdown">
-
-              <li>
-                <a
-                  class="dropdown-item"
-                  href="work/graphic.html"
-                >
-                  Graphic
-                </a>
-              </li>
-
-              <li>
-                <a
-                  class="dropdown-item"
-                  href="work/editor.html"
-                >
-                  Video Editor
-                </a>
-              </li>
-
+              <li><a class="dropdown-item" href="work/graphic.html">Graphic Design</a></li>
+              <li><a class="dropdown-item" href="work/editor.html">Video Editor</a></li>
             </ul>
-
           </li>
-
-
-          <!-- PRICING -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="pricing.html"
-            >
-              Pricing
-            </a>
+            <a class="nav-link" href="pricing.html">Pricing</a>
           </li>
-
-
-          <!-- CONTACT -->
-
           <li class="nav-item magnetic-item">
-            <a
-              class="nav-link"
-              href="contact.html"
-            >
-              Contact
-            </a>
+            <a class="nav-link" href="contact.html">Contact</a>
           </li>
-
-
-                    <!-- ABOUT -->
           <li class="nav-item magnetic-item">
             <a class="nav-link" href="about.html">About</a>
           </li>
-
-          <!-- SEARCH BAR -->
-          <li class="nav-item ms-lg-3 d-flex align-items-center">
+          <li class="nav-item ms-lg-2 d-flex align-items-center">
             <div class="search-container position-relative">
               <input type="text" class="glass-search" placeholder="Search..." autocomplete="off">
               <div class="glass-search-results"></div>
             </div>
           </li>
-          <!-- THEME TOGGLE -->
-          <li class="nav-item ms-lg-2 d-flex align-items-center">
+          <li class="nav-item ms-lg-1 d-flex align-items-center">
             <button class="theme-toggle-btn" aria-label="Toggle Dark Mode">🌙</button>
           </li>
         </ul>
-
       </div>
-
     </div>
-
   </nav>
 
-
   <!-- ===============================
-       PORTFOLIO
+       HERO
   =============================== -->
-
-  <section class="hero reveal d-flex flex-column align-items-center justify-content-center text-center py-5" id="home">
-    <div class="container mt-5">
-      <h6 class="mb-3 text-uppercase text-secondary" style="letter-spacing: 2px; font-weight: 600;">INDEPENDENT CREATIVE FREELANCER</h6>
-      <h1 class="display-3 fw-bold mb-3" style="font-weight: 700;">WORK WITH ME.</h1>
-      <h5 class="mb-3 fw-normal">Creative Content &bull; Video Editing &bull; Graphic Design</h5>
-      <p class="mb-4 text-secondary" style="font-size: 1.1rem;">เปลี่ยนไอเดียให้กลายเป็นผลงานที่ตอบโจทย์แบรนด์ของคุณ</p>
-      <div class="mt-4">
-        <a href="#" class="btn btn-dark rounded-pill px-4 py-2 me-md-2 mb-2 fw-medium">EXPLORE MY WORK</a>
-        <a href="pricing.html" class="btn btn-outline-dark rounded-pill px-4 py-2 mb-2 fw-medium">VIEW PRICING &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===============================
-       MY SERVICES + TOOLS
-  =============================== -->
-
-  <section
-    class="skills-section"
-    id="skills"
-  >
-
+  <section class="rd-hero text-center" id="home">
     <div class="container">
+      <h1 class="rd-hero-title reveal active">
+        WORK WITH <span class="rd-gradient-text">WIN.</span>
+      </h1>
 
-      <div class="section-label reveal">
-        MY SERVICES
+      <p class="rd-hero-subtitle reveal active">
+        Video Editing &bull; Graphic Design &bull; AI-Assisted Creative<br>
+        เปลี่ยนไอเดียให้กลายเป็นชิ้นงานที่โดดเด่น หยุดสายตา และตอบโจทย์แบรนด์ของคุณ
+      </p>
+
+      <div class="rd-cta-group reveal active">
+        <a href="#services" class="rd-btn-primary">
+          ดูผลงานตัวอย่าง &darr;
+        </a>
+        <a href="work/editor.html" class="rd-btn-glass">
+          Video Editor
+        </a>
+        <a href="work/graphic.html" class="rd-btn-glass">
+          Graphic Design
+        </a>
+        <a href="pricing.html" class="rd-btn-glass">
+          ดูเรทราคา &rarr;
+        </a>
       </div>
 
-
-      <div class="skills-grid">
-
-        <div class="skill-card reveal" style="padding: 30px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <span class="skill-number" style="margin-bottom: 0;">01</span>
-            <h3 style="margin: 0;">Video Editing</h3>
-          </div>
-          <!-- Slider Container -->
-          <div id="home-video-slider" style="width: 100%; border-radius: 12px; overflow: hidden; height: 350px; display: flex; align-items: center; justify-content: center; position: relative;">
-            <div class="spinner-border text-dark" role="status"></div>
-          </div>
+      <!-- Live Stats pulled automatically from database.json -->
+      <div class="rd-stats-bar reveal active">
+        <div class="rd-stat-item">
+          <div class="rd-stat-value" id="stat-works">—</div>
+          <div class="rd-stat-label">ผลงานในพอร์ต</div>
         </div>
-
-
-        <div class="skill-card reveal" style="padding: 30px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <span class="skill-number" style="margin-bottom: 0;">02</span>
-            <h3 style="margin: 0;">Graphic Design</h3>
-          </div>
-          <!-- Slider Container -->
-          <div id="home-graphic-slider" style="width: 100%; border-radius: 12px; overflow: hidden; height: 350px; display: flex; align-items: center; justify-content: center; position: relative;">
-            <div class="spinner-border text-dark" role="status"></div>
-          </div>
+        <div class="rd-stat-item">
+          <div class="rd-stat-value">24h</div>
+          <div class="rd-stat-label">ตอบกลับไว</div>
         </div>
-
       </div>
-
-
-      <!-- ===============================
-           TOOLS
-      =============================== -->
-
-      <div class="tools-wrapper">
-
-
-        <!-- CREATIVE TOOLS -->
-
-        <div class="tool-group reveal">
-
-          <div class="section-label reveal">
-            CREATIVE TOOLS
-          </div>
-
-
-          <div class="tool-list">
-
-            <div class="tool-item">
-              <img
-                src="images/tools/premiere-pro.svg"
-                alt="Premiere Pro"
-              >
-              <span>Premiere Pro</span>
-            </div>
-
-
-            <div class="tool-item">
-              <img
-                src="images/tools/after-effects.svg"
-                alt="After Effects"
-              >
-              <span>After Effects</span>
-            </div>
-
-
-            <div class="tool-item">
-              <img
-                src="images/tools/photoshop.svg"
-                alt="Photoshop"
-              >
-              <span>Photoshop</span>
-            </div>
-
-
-            <div class="tool-item">
-              <img
-                src="images/tools/illustrator.svg"
-                alt="Illustrator"
-              >
-              <span>Illustrator</span>
-            </div>
-
-            <div class="tool-item">
-              <img
-                src="images/tools/capcut.svg"
-                alt="CapCut"
-              >
-              <span>CapCut</span>
-            </div>
-
-          </div>
-
-        </div>
-
-
-        <!-- AI TOOLS -->
-
-        <div class="tool-group reveal">
-
-          <div class="section-label reveal">
-            AI & CREATIVE TOOLS
-          </div>
-
-
-          <div class="tool-list">
-
-            <div class="tool-item">
-              <img
-                src="images/tools/chatgpt.svg"
-                alt="ChatGPT"
-              >
-              <span>ChatGPT</span>
-            </div>
-
-
-            <div class="tool-item">
-              <img
-                src="images/tools/gemini.svg"
-                alt="Gemini"
-              >
-              <span>Gemini</span>
-            </div>
-
-
-            <div class="tool-item">
-              <img
-                src="images/tools/claude.svg"
-                alt="Claude"
-              >
-              <span>Claude</span>
-            </div>
-
-
-            <div class="tool-item">
-              <img
-                src="images/tools/google-flow.webp"
-                alt="Google Flow"
-              >
-              <span>Google Flow</span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
     </div>
-
   </section>
 
+  <!-- ===============================
+       SERVICES SHOWCASE
+  =============================== -->
+  <section class="rd-section" id="services">
+    <div class="container">
+      <div class="rd-section-head reveal active">
+        <div>
+          <div class="rd-eyebrow">SELECTED WORKS</div>
+          <h2 class="rd-section-title">ตัวอย่างผลงาน</h2>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="work/editor.html" class="rd-card-link">ดูวิดีโอทั้งหมด &rarr;</a>
+          <a href="work/graphic.html" class="rd-card-link">ดูกราฟิกทั้งหมด &rarr;</a>
+        </div>
+      </div>
+
+      <div class="rd-services-grid">
+        <!-- 01 Video Editing -->
+        <div class="rd-bento-card reveal active">
+          <div class="rd-card-top">
+            <div>
+              <span class="rd-card-num">01 &bull; VIDEO</span>
+              <h3 class="rd-card-title">Video Editing</h3>
+              <p class="rd-card-desc">ตัดต่อ Short-form, TikTok, Reels, คลิปโฆษณา และคอนเทนต์แบรนด์</p>
+            </div>
+            <a href="work/editor.html" class="rd-card-link">ดูทั้งหมด &rarr;</a>
+          </div>
+          <div id="home-video-slider" class="rd-slider-frame">
+            <div class="spinner-border text-dark" role="status"></div>
+          </div>
+        </div>
+
+        <!-- 02 Graphic Design -->
+        <div class="rd-bento-card reveal active">
+          <div class="rd-card-top">
+            <div>
+              <span class="rd-card-num">02 &bull; DESIGN</span>
+              <h3 class="rd-card-title">Graphic Design</h3>
+              <p class="rd-card-desc">ออกแบบ Artwork โซเชียลมีเดีย</p>
+            </div>
+            <a href="work/graphic.html" class="rd-card-link">ดูทั้งหมด &rarr;</a>
+          </div>
+          <div id="home-graphic-slider" class="rd-slider-frame">
+            <div class="spinner-border text-dark" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================
+       TOOLS BENTO
+  =============================== -->
+  <section class="rd-section pt-2" id="tools">
+    <div class="container">
+      <div class="rd-section-head reveal active">
+        <div>
+          <div class="rd-eyebrow">WORKFLOW &amp; STACK</div>
+          <h2 class="rd-section-title">เครื่องมือที่ใช้ในการผลิตงาน</h2>
+        </div>
+      </div>
+
+      <div class="rd-tools-grid">
+        <div class="rd-tool-card reveal active">
+          <div class="rd-tool-card-title">CREATIVE TOOLS</div>
+          <div class="tool-list">
+            <div class="tool-item"><img src="images/tools/premiere-pro.svg" alt="Premiere Pro"><span>Premiere Pro</span></div>
+            <div class="tool-item"><img src="images/tools/after-effects.svg" alt="After Effects"><span>After Effects</span></div>
+            <div class="tool-item"><img src="images/tools/photoshop.svg" alt="Photoshop"><span>Photoshop</span></div>
+            <div class="tool-item"><img src="images/tools/illustrator.svg" alt="Illustrator"><span>Illustrator</span></div>
+            <div class="tool-item"><img src="images/tools/capcut.svg" alt="CapCut"><span>CapCut</span></div>
+          </div>
+        </div>
+
+        <div class="rd-tool-card reveal active">
+          <div class="rd-tool-card-title">AI &amp; CREATIVE TOOLS</div>
+          <div class="tool-list">
+            <div class="tool-item"><img src="images/tools/chatgpt.svg" alt="ChatGPT"><span>ChatGPT</span></div>
+            <div class="tool-item"><img src="images/tools/gemini.svg" alt="Gemini"><span>Gemini</span></div>
+            <div class="tool-item"><img src="images/tools/claude.svg" alt="Claude"><span>Claude</span></div>
+            <div class="tool-item"><img src="images/tools/google-flow.webp" alt="Google Flow"><span>Google Flow</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===============================
+       BOTTOM CTA
+  =============================== -->
+  <section class="rd-section pt-2">
+    <div class="container">
+      <div class="rd-cta-banner reveal active">
+        <div class="rd-eyebrow">START A PROJECT</div>
+        <h2>พร้อมหรือยังครับ</h2>
+        <p>ส่งบรีฟ สอบถามคิวงาน<br>หรือเช็กแพ็กเกจราคาได้ทันที ยินดีให้คำปรึกษาเรื่องงานตัดต่อและกราฟิกครับ</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="contact.html" class="rd-btn-primary">ติดต่อร่วมงาน &rarr;</a>
+          <a href="pricing.html" class="rd-btn-glass">ดูแพ็กเกจและราคา</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="rd-footer">
+    <div class="container">
+      &copy; 2026 Win Portfolio &bull; Video Editing &amp; Graphic Design
+    </div>
+  </footer>
 
   <!-- Bootstrap JS -->
-
-  <script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-  </script>
-
-
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
 
-  <!-- Home Sliders Script -->
+  <!-- Home Sliders + Live Stats Script -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      
       function buildSlider(sliderId, items, carouselId, isVideo, itemsPerSlide = 1, totalSlides = 5) {
         const sliderContainer = document.getElementById(sliderId);
         if (!sliderContainer) return;
 
         if (items.length === 0) {
-          sliderContainer.innerHTML = '<div class="text-white p-4">ยังไม่มีผลงาน</div>';
+          sliderContainer.innerHTML = '<div class="text-secondary p-4">ยังไม่มีผลงาน</div>';
           return;
         }
 
@@ -377,7 +669,6 @@
         let innerHtml = '';
 
         if (itemsPerSlide === 1) {
-          // โหมดปกติ (1 รูป/วิดีโอ ต่อ 1 สไลด์)
           let shuffled = [...items];
           for (let i = shuffled.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -387,7 +678,6 @@
 
           selectedItems.forEach((item, index) => {
             const activeClass = index === 0 ? 'active' : '';
-            
             let mediaHtml = '';
             if (isVideo) {
               let driveId = null;
@@ -411,39 +701,35 @@
             } else {
               let imgUrl = item.url || '';
               if (imgUrl.includes('drive.google.com') && (imgUrl.includes('/d/') || imgUrl.includes('id='))) {
-                  const match = imgUrl.match(/\/d\/(.+?)\//) || imgUrl.match(/id=(.+?)(&|$)/);
-                  if (match) imgUrl = `https://lh3.googleusercontent.com/d/${match[1]}=w600`;
+                const match = imgUrl.match(/\/d\/(.+?)\//) || imgUrl.match(/id=(.+?)(&|$)/);
+                if (match) imgUrl = `https://lh3.googleusercontent.com/d/${match[1]}=w600`;
               }
-              mediaHtml = `<div style="width: 100%; height: 100%; background-image: url('${imgUrl}'); background-size: cover; background-position: center; border-radius: 8px;"></div>`;
+              mediaHtml = `<div style="width: 100%; height: 100%; background-image: url('${imgUrl}'); background-size: cover; background-position: center; border-radius: 12px;"></div>`;
             }
 
             indicatorsHtml += `<button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${index}" class="${activeClass}" aria-label="Slide ${index + 1}"></button>`;
-            
             innerHtml += `
               <div class="carousel-item ${activeClass}" style="height: 100%;">
                 ${mediaHtml}
-                <div class="carousel-caption d-none d-md-block" style="background: rgba(0,0,0,0.5); border-radius: 8px; padding: 5px; bottom: 10px;">
-                  <p style="margin:0; font-size: 0.9rem;">${item.description || ''}</p>
+                <div class="carousel-caption d-none d-md-block" style="background: rgba(15,23,42,0.62); backdrop-filter: blur(8px); border-radius: 12px; padding: 6px 14px; bottom: 12px;">
+                  <p style="margin:0; font-size: 0.88rem;">${item.description || ''}</p>
                 </div>
               </div>
             `;
           });
         } else {
-          // โหมด Grid (หลายรูปต่อ 1 สไลด์ เช่น 3 รูปแนวตั้ง)
           for (let s = 0; s < totalSlides; s++) {
             const activeClass = s === 0 ? 'active' : '';
             indicatorsHtml += `<button type="button" data-bs-target="#${carouselId}" data-bs-slide-to="${s}" class="${activeClass}" aria-label="Slide ${s + 1}"></button>`;
-            
-            // สร้าง Grid 3 ช่อง โดยเอา padding ซ้ายขวาออก เพื่อให้เต็มขอบ Glass
-            let gridHtml = '<div style="display: flex; gap: 15px; height: 100%; width: 100%;">';
+            let gridHtml = '<div style="display: flex; gap: 12px; height: 100%; width: 100%;">';
             for (let i = 0; i < itemsPerSlide; i++) {
               const item = items[Math.floor(Math.random() * items.length)];
               let imgUrl = item.url || '';
               if (imgUrl.includes('drive.google.com') && (imgUrl.includes('/d/') || imgUrl.includes('id='))) {
-                  const match = imgUrl.match(/\/d\/(.+?)\//) || imgUrl.match(/id=(.+?)(&|$)/);
-                  if (match) imgUrl = `https://lh3.googleusercontent.com/d/${match[1]}=w600`;
+                const match = imgUrl.match(/\/d\/(.+?)\//) || imgUrl.match(/id=(.+?)(&|$)/);
+                if (match) imgUrl = `https://lh3.googleusercontent.com/d/${match[1]}=w600`;
               }
-              gridHtml += `<div style="flex: 1; height: 100%; background-image: url('${imgUrl}'); background-size: cover; background-position: center; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15);"></div>`;
+              gridHtml += `<div style="flex: 1; height: 100%; background-image: url('${imgUrl}'); background-size: cover; background-position: center; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.12);"></div>`;
             }
             gridHtml += '</div>';
 
@@ -457,14 +743,10 @@
           }
         }
 
-        const carouselHtml = `
+        sliderContainer.innerHTML = `
           <div id="${carouselId}" class="carousel slide" data-bs-ride="false" style="width: 100%; height: 100%;">
-            <div class="carousel-indicators" style="margin-bottom: -15px;">
-              ${indicatorsHtml}
-            </div>
-            <div class="carousel-inner" style="height: 100%;">
-              ${innerHtml}
-            </div>
+            <div class="carousel-indicators" style="margin-bottom: 6px;">${indicatorsHtml}</div>
+            <div class="carousel-inner" style="height: 100%;">${innerHtml}</div>
             <button class="carousel-control-prev" type="button" data-bs-target="#${carouselId}" data-bs-slide="prev" style="width: 12%;">
               <span class="carousel-control-prev-icon" aria-hidden="true" style="background-color: rgba(0,0,0,0.5); border-radius: 50%; padding: 15px;"></span>
               <span class="visually-hidden">Previous</span>
@@ -476,13 +758,10 @@
           </div>
         `;
 
-        sliderContainer.innerHTML = carouselHtml;
-
-        // Click-to-play Thumbnail Facade & stop outgoing video on slide
         if (isVideo) {
           const carouselElement = document.getElementById(carouselId);
           if (carouselElement) {
-            const resetHomeFacade = (facade) => {
+            const resetFacade = (facade) => {
               if (!facade || !facade.classList.contains('is-playing')) return;
               const id = facade.getAttribute('data-drive-id');
               const title = (facade.getAttribute('data-title') || 'Video').replace(/"/g, '&quot;');
@@ -492,37 +771,29 @@
                 <span class="video-play-btn" aria-hidden="true"></span>
               `;
             };
-
-            const activateHomeFacade = (facade) => {
+            const activateFacade = (facade) => {
               if (!facade || facade.classList.contains('is-playing')) return;
               const id = facade.getAttribute('data-drive-id');
               if (!id) return;
-              carouselElement.querySelectorAll('.video-facade.is-playing').forEach(resetHomeFacade);
+              carouselElement.querySelectorAll('.video-facade.is-playing').forEach(resetFacade);
               facade.classList.add('is-playing');
               facade.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
             };
-
             carouselElement.addEventListener('click', (e) => {
               const facade = e.target.closest('.video-facade');
-              if (facade && !facade.classList.contains('is-playing')) {
-                activateHomeFacade(facade);
-              }
+              if (facade && !facade.classList.contains('is-playing')) activateFacade(facade);
             });
-
             carouselElement.addEventListener('keydown', (e) => {
               if (e.key !== 'Enter' && e.key !== ' ') return;
               const facade = e.target.closest('.video-facade');
               if (facade && !facade.classList.contains('is-playing')) {
                 e.preventDefault();
-                activateHomeFacade(facade);
+                activateFacade(facade);
               }
             });
-
-            carouselElement.addEventListener('slide.bs.carousel', function (e) {
+            carouselElement.addEventListener('slide.bs.carousel', (e) => {
               const activeItem = carouselElement.querySelector('.carousel-item.active');
-              if (activeItem) {
-                activeItem.querySelectorAll('.video-facade.is-playing').forEach(resetHomeFacade);
-              }
+              if (activeItem) activeItem.querySelectorAll('.video-facade.is-playing').forEach(resetFacade);
               if (e.relatedTarget) {
                 const nextThumb = e.relatedTarget.querySelector('img[data-src]');
                 if (nextThumb) {
@@ -535,35 +806,27 @@
         }
       }
 
-      // Fetch JSON data once and build both sliders
       fetch('data/database.json?t=' + new Date().getTime())
         .then(res => res.json())
         .then(data => {
           const projects = data.projects || [];
-          
-          // --- Video Editor ---
           const videoProjects = projects.filter(p => p.category === "Video Editor");
           let allVideoItems = [];
           videoProjects.forEach(p => { if (p.items) allVideoItems = allVideoItems.concat(p.items); });
-          buildSlider('home-video-slider', allVideoItems, 'videoCarousel', true, 1, 5); // 1 วิดีโอต่อสไลด์, สุ่ม 5 หน้า
 
-          // --- Graphic Design ---
           const graphicProjects = projects.filter(p => p.category === "Graphic Design");
           let allGraphicItems = [];
           graphicProjects.forEach(p => { if (p.items) allGraphicItems = allGraphicItems.concat(p.items); });
-          buildSlider('home-graphic-slider', allGraphicItems, 'graphicCarousel', false, 3, 5); // 3 รูปต่อสไลด์, สุ่มเผื่อไว้ 5 หน้า
+
+          const totalWorks = allVideoItems.length + allGraphicItems.length;
+          const statWorks = document.getElementById('stat-works');
+          if (statWorks) statWorks.textContent = totalWorks + '+';
+
+          buildSlider('home-video-slider', allVideoItems, 'videoCarousel', true, 1, 5);
+          buildSlider('home-graphic-slider', allGraphicItems, 'graphicCarousel', false, 3, 5);
         })
-        .catch(err => {
-          console.error("Error loading sliders for home page:", err);
-          const vs = document.getElementById('home-video-slider');
-          if(vs) vs.innerHTML = '<div class="text-white p-4">Error loading videos</div>';
-          const gs = document.getElementById('home-graphic-slider');
-          if(gs) gs.innerHTML = '<div class="text-white p-4">Error loading graphics</div>';
-        });
+        .catch(err => console.error('Error loading CMS data:', err));
     });
   </script>
-
-
 </body>
 </html>
-
