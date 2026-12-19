@@ -333,3 +333,19 @@ window.addEventListener('load', () => {
   });
 });
 
+/* ===============================
+   SMOOTH FADE TRANSITION -> WORK HUB
+=============================== */
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.style.transition = 'opacity 0.26s ease';
+  window.addEventListener('pageshow', () => { document.body.style.opacity = '1'; });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href$="work.html"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.body.style.opacity = '0';
+    setTimeout(() => { window.location.href = link.getAttribute('href'); }, 240);
+  });
+});
+
